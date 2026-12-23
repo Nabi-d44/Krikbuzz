@@ -1,0 +1,15 @@
+const { default: mongoose } = require("mongoose");
+
+const matchSchema = new mongoose.Schema({
+    _id : {type : String},
+    teamA : { type : String, required : true},
+    teamB : {type : String, required : true},
+    status : {type : String, enum : ["upcoming","live","completed"],default : "live"},
+    runs : {type : Number, default : 0},
+    wickets: {type : Number, default : 0},
+    currentOver : {type : Number, default : 0},
+    currentBall : {type : Number, default : 0},
+    lastSeq : {type : Number, default : 0}, //using it to track the last sequence number of the ball bowled in the match
+},{timestamps:true})
+
+module.exports = mongoose.model("Match",matchSchema)

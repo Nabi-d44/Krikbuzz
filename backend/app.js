@@ -4,6 +4,8 @@ const express = require("express")
 const mongoose = require("mongoose")
 const cors = require("cors");
 const authRouter = require("./routes/authRoutes");
+const { seedDemo } = require("./config/seedDemo");
+const simulateRouter = require("./routes/simulateRouter");
 
 const app = express()
 
@@ -16,6 +18,7 @@ app.use(express.json())
 app.use(cookieParser())
 
 app.use("/api/auth",authRouter)
+app.use("/api/matches",simulateRouter)
 
 const port = process.env.PORT
 
@@ -23,6 +26,7 @@ mongoose.connect(process.env.MONGODB_URI).then(()=>{
     console.log("Connected to DB")
     app.listen(port,()=>{
     console.log(`SERVER running on address http://localhost:${port}`)
+    seedDemo()
 })
 }).catch((err)=>{
     console.log("Error while connecting to MongoDB",err)
