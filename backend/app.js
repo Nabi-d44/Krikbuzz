@@ -5,7 +5,8 @@ const mongoose = require("mongoose")
 const cors = require("cors");
 const authRouter = require("./routes/authRoutes");
 const { seedDemo } = require("./config/seedDemo");
-const simulateRouter = require("./routes/simulateRouter");
+const matchesRouter = require("./routes/matchesRoutes");
+const http = require("http")
 
 const app = express()
 
@@ -18,7 +19,7 @@ app.use(express.json())
 app.use(cookieParser())
 
 app.use("/api/auth",authRouter)
-app.use("/api/matches",simulateRouter)
+app.use("/api/matches",matchesRouter)
 
 const port = process.env.PORT
 
