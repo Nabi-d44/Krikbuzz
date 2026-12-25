@@ -8,7 +8,8 @@ const ballSchema = new mongoose.Schema({
     runs : {type : Number, default : 0},
     isWicket : {type : Boolean, default : false},
     label : {type : String, required : true},
-    commentary : {type : String, default : ""}
+    commentary : {type : String, default : ""},
+    innings : {type : Number, required : true}
 },{timestamps : true})
 
 ballSchema.index({matchId : 1,seq : 1},{unique : true})

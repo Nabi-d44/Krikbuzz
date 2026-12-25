@@ -1,4 +1,5 @@
 const { WebSocketServer } = require("ws");
+const Ball = require("../models/Ball");
 
 const rooms = new Map(); //to store fans for each matchId
 
@@ -25,6 +26,28 @@ exports.initWs = (server) => {
     }
     rooms.get(matchId).add(ws);
     ws.on("close", () => rooms.get(matchId).delete(ws));
-    
+    try {
+      //when we do read-only we use lean().returns a plain lighter,faster js obj
+      const missed = await Ball.find({ matchId, seq: { $gt: last } }).sort({ seq: 1 }).lean();
+      for (const ball of missed) {
+        ws.send(toMessage(ball));
+        last = ball.seq;
+      }
+      // send waiting balls not already sent
+      for (const ball of ws.queue) {
+        if (ball.seq > last) ws.send(toMessage(ball));
+      }
+      // caught up: no more waiting area
+      ws.queue = null;
+    } catch (error) {
+      console.log(error);
+      ws.close();
+    }
   });
+};
+exports.broadcast = (ball) => {
+  for (const ws of rooms.get(ball.matchId) || []) {
+    if (ws.queue) ws.queue.push(ball);
+    else if (ws.readyState === 1) ws.send(toMessage(ball));
+  }
 };

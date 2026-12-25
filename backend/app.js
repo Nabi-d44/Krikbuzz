@@ -6,10 +6,14 @@ const cors = require("cors");
 const authRouter = require("./routes/authRoutes");
 const { seedDemo } = require("./config/seedDemo");
 const matchesRouter = require("./routes/matchesRoutes");
-const http = require("http")
+const http = require("http");
+const { initWs } = require("./services/wsHub");
+const { startSimulator } = require("./services/simulator");
+
 
 const app = express()
-
+const server = http.createServer(app)
+initWs(server)
 
 app.use(cors({
     origin:"http://localhost:5173",
@@ -25,9 +29,10 @@ const port = process.env.PORT
 
 mongoose.connect(process.env.MONGODB_URI).then(()=>{
     console.log("Connected to DB")
-    app.listen(port,()=>{
+    server.listen(port,()=>{
     console.log(`SERVER running on address http://localhost:${port}`)
     seedDemo()
+    startSimulator()
 })
 }).catch((err)=>{
     console.log("Error while connecting to MongoDB",err)

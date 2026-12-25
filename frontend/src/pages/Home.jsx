@@ -1,33 +1,8 @@
-import { useState, useEffect } from "react";
-import axios from "axios";
-import { serverUrl } from "../App";
+import UseMatchSocket from "../hooks/UseMatchSocket";
 
 const Home = () => {
-    const [match, setMatch] = useState(null);
-  const [balls, setBalls] = useState([]);
-  const [loading, setLoading] = useState(true);
 
-  const fetchMatchData = async () => {
-    try {
-      const [matchRes, ballsRes] = await Promise.all([
-        axios.get(`${serverUrl}/api/matches/demo`),
-        axios.get(`${serverUrl}/api/matches/demo/balls?since=0`),
-      ]);
-      console.log(matchRes)
-      console.log(ballsRes)
-      setMatch(matchRes.data);
-      // Reverse so the latest ball shows at the top
-      setBalls([...ballsRes.data.balls].reverse());
-    } catch (err) {
-      console.error("Error loading match:", err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchMatchData();
-  }, []);
+  const { match, balls, loading } = UseMatchSocket("demo")
 
   if (loading) return <p style={{ padding: 20 }}>Loading match...</p>;
   if (!match) return <p style={{ padding: 20 }}>Match not found.</p>;
@@ -42,9 +17,9 @@ const Home = () => {
             ({match.currentOver}.{match.currentBall} ov)
           </span>
         </h1>
-        <button onClick={fetchMatchData} style={{ padding: "8px 14px", cursor: "pointer" }}>
+        {/* <button  style={{ padding: "8px 14px", cursor: "pointer" }}>
           Manual Refresh
-        </button>
+        </button> */}
       </div>
 
       {/* Ball-by-Ball List */}
