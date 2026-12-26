@@ -22,16 +22,19 @@ app.use(cors({
 app.use(express.json())
 app.use(cookieParser())
 
+app.get("/api/health",(req,res)=>{
+    res.status(200).json({status: "ok"})
+})
 app.use("/api/auth",authRouter)
 app.use("/api/matches",matchesRouter)
 
 const port = process.env.PORT
 
-mongoose.connect(process.env.MONGODB_URI).then(()=>{
+mongoose.connect(process.env.MONGODB_URI).then(async ()=>{
     console.log("Connected to DB")
+    await seedDemo()
     server.listen(port,()=>{
     console.log(`SERVER running on address http://localhost:${port}`)
-    seedDemo()
     startSimulator()
 })
 }).catch((err)=>{

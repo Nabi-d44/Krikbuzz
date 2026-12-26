@@ -10,7 +10,8 @@ const matchSchema = new mongoose.Schema({
     currentOver : {type : Number, default : 0},
     currentBall : {type : Number, default : 0},
     lastSeq : {type : Number, default : 0}, //using it to track the last sequence number of the ball bowled in the match
-    innings : {type : Number, default : 1}
+    innings : {type : Number, default : 1},
+    matchCycle : {type : Number, default : 1, required : true}
 },{timestamps:true})
 
 module.exports = mongoose.model("Match",matchSchema)

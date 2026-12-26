@@ -51,3 +51,12 @@ exports.broadcast = (ball) => {
     else if (ws.readyState === 1) ws.send(toMessage(ball));
   }
 };
+
+exports.broadcastEvent = (matchId,type,data) =>{
+  const message = JSON.stringify({type,data})
+  for(const ws of rooms.get(matchId) || []){
+    if(ws.readyState === 1){
+      ws.send(message)
+    }
+  }
+}

@@ -1,8 +1,9 @@
+import Leaderboard from "../components/Leaderboard";
 import UseMatchSocket from "../hooks/UseMatchSocket";
 
 const Home = () => {
 
-  const { match, balls, loading } = UseMatchSocket("demo")
+  const { match, balls, loading, leaderboard, leaderboardError } = UseMatchSocket("demo")
 
   if (loading) return <p style={{ padding: 20 }}>Loading match...</p>;
   if (!match) return <p style={{ padding: 20 }}>Match not found.</p>;
@@ -21,7 +22,7 @@ const Home = () => {
           Manual Refresh
         </button> */}
       </div>
-
+          <Leaderboard leaderboard={leaderboard} error={leaderboardError}/>
       {/* Ball-by-Ball List */}
       <h3>Ball-by-Ball Feed</h3>
       {balls.map((b) => (
