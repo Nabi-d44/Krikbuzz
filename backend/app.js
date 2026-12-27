@@ -16,7 +16,7 @@ const server = http.createServer(app)
 initWs(server)
 
 app.use(cors({
-    origin:"http://localhost:5173",
+    origin:["http://localhost:5173","https://krikbuzz-3gxc.onrender.com"],
     credentials:true
 }))
 app.use(express.json())
