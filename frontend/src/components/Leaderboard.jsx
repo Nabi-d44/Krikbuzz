@@ -1,40 +1,7 @@
-import { useState, useEffect } from "react"
-import { getLeaderboard } from "../apis/predictionApi"
-
-const Leaderboard = ({ leaderboard, error }) => {
-    // console.log("Leaderboard compo",leaderboard)
-
-    return (
-        <div style={{ padding: 16 }}>
-            <h2>🏆 Leaderboard</h2>
-
-            {error && <p role="alert">{error}</p>}
-
-            {!error && leaderboard.length === 0 && (
-                <p>No scored predictions yet.</p>
-            )}
-
-            {leaderboard.map((player, index) => (
-                <div
-                    key={player.userId}
-                    style={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        padding: 12,
-                        borderBottom: "1px solid #ddd"
-                    }}
-                >
-                    <span>
-                        {index + 1}. {player.name}
-                    </span>
-
-                    <strong>
-                        {player.totalPoints} pts
-                    </strong>
-                </div>
-            ))}
-        </div>
-    )
+﻿export default function Leaderboard({ leaderboard, error }) {
+  if(error) return <p role="alert">{error}</p>
+  if(!leaderboard.length) return <p className="empty">Rankings appear after the first predicted over.</p>
+  return <ol className="ranks">{leaderboard.map((p,i) =>
+    <li key={p.userId}><span>{i+1}</span><strong className="truncate">{p.name}</strong><b>{p.totalPoints} pts</b></li>
+  )}</ol>
 }
-
-export default Leaderboard

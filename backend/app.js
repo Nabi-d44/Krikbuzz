@@ -3,12 +3,12 @@ const cookieParser = require("cookie-parser");
 const express = require("express")
 const mongoose = require("mongoose")
 const cors = require("cors");
-const authRouter = require("./routes/authRoutes");
-const { seedDemo } = require("./config/seedDemo");
-const matchesRouter = require("./routes/matchesRoutes");
+const authRouter = require("./src/routes/authRoutes");
+const { seedDemo } = require("./src/config/seedDemo");
+const matchesRouter = require("./src/routes/matchesRoutes");
 const http = require("http");
-const { initWs } = require("./services/wsHub");
-const { startSimulator } = require("./services/simulator");
+const { initWs } = require("./src/services/wsHub");
+const { startSimulator } = require("./src/services/simulator");
 
 
 const app = express()

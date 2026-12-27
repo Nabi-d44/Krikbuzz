@@ -10,7 +10,12 @@ const ballSchema = new mongoose.Schema({
     label : {type : String, required : true},
     commentary : {type : String, default : ""},
     innings : {type : Number, required : true},
-    matchCycle : {type : Number, default : 1, required : true}
+    matchCycle : {type : Number, default : 1, required : true},
+    batsman: {type: String},
+    bowler: {type: String},
+    isLegal: {type: Boolean, default: true},
+    extraType: {type: String, enum: ["WD", "NB", null],default: null},
+    batterRuns: {type: Number},
 },{timestamps : true})
 
 ballSchema.index({matchId : 1,seq : 1},{unique : true})

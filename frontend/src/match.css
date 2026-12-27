@@ -1,0 +1,101 @@
+html.dark {
+  --background:#080f1b; --foreground:#f3f7ff; --popover:#131f32;
+  --line:#273449; --mint:#59edb1; --muted:#a2b2c9; --ring:var(--mint);
+  color-scheme:dark;
+}
+body {background:var(--background);color:var(--foreground);font:15px/1.5 'Geist Variable',sans-serif;font-variant-numeric:tabular-nums}
+button {cursor:pointer;transition:background .16s,color .16s}
+button:disabled {cursor:default;opacity:.6}
+button:focus-visible,input:focus-visible {outline:2px solid var(--mint);outline-offset:3px}
+.wrap {width:min(1080px,93%);margin:auto}
+header {background:#0e1828;border-bottom:1px solid var(--line)}
+header .wrap {height:72px}
+.brand,.account,h2,.recent,.score,.stats,.ranks li {display:flex;align-items:center;gap:12px}
+.brand {font-size:23px;font-weight:820;letter-spacing:-1px;gap:8px;font-style:italic}
+.brand span {color:var(--mint);margin-left:-4px}
+.account {min-width:0;margin-left:14px;max-width:50%;font-size:14px}
+.account button {color:var(--mint)}
+header [data-slot=button] {border-color:#42556b;background:#162338;height:38px;padding:0 16px}
+.hero,.panel {border-radius:18px;border:1px solid var(--line);overflow:hidden;background:#101b2c}
+.hero {margin:26px 0 20px;position:relative;isolation:isolate;padding:30px 36px;background:#0d2138;border-color:#2d4762}
+.stadium,.hero:after {position:absolute;inset:0 0 0 auto;height:100%;width:75%;z-index:-2}
+.hero:after {content:"";width:100%;background:linear-gradient(90deg,#0d2138 26%,#0d2138dc 37%,transparent 76%),linear-gradient(transparent 55%,#06182766);z-index:-1}
+.eyebrow {font-weight:670;font-size:12px;text-transform:uppercase;letter-spacing:1.4px;color:#ccdaea}
+.live,.offline {letter-spacing:1px;padding:4px 10px;border-radius:6px;background:#173e40;color:var(--mint)}
+.offline {background:#423725;color:#ffdb90}
+h1 {font-size:clamp(24px,3vw,32px);letter-spacing:-.9px;font-weight:680;margin:14px 0 5px}
+h1 small {color:var(--muted);font-size:.68em;margin:0 4px;font-weight:450}
+.score {align-items:baseline;gap:16px}
+.score b {font-size:clamp(56px,7vw,76px);font-weight:760;letter-spacing:-4px;line-height:1.1}
+.score b span {color:var(--mint);font-weight:500;margin:0 3px}
+.score>span {font-size:21px;color:#d2deef}
+.stats {color:#ccd9ed;margin-top:10px}
+.stats span {border-left:1px solid #617188;padding-left:12px}
+.stats b {color:white}
+.recent {position:absolute;bottom:30px;right:32px;gap:8px;border-radius:14px;padding:12px 16px;background:#09172ae8;border:1px solid #ffffff25}
+.recent .eyebrow {margin-right:6px}
+.delivery {display:inline-grid;place-items:center;width:32px;height:32px;background:#27394e;color:#edf4ff;border-radius:50%;font-size:13px;font-weight:720}
+.four,.primary,.send-action {background:var(--mint);color:#05281e}
+.six {background:#b4a0ff;color:#211042}
+.wicket {background:#ff7586;color:#390812}
+.extra {background:#ffc575;color:#402705}
+.dashboard {display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start;padding-bottom:40px}
+.stream {gap:0}
+.stream [role=tablist] {height:62px;width:100%;border-bottom:1px solid var(--line);padding:0 12px;gap:6px}
+.stream [role=tab] {font-size:15px;gap:8px;color:var(--muted)}
+.stream [role=tab][aria-selected=true] {color:var(--mint);background:transparent}
+.stream [role=tab]::after {bottom:-1px;background:var(--mint)}
+.feed {max-height:640px;overflow:auto;scrollbar-width:thin;scrollbar-color:#40536e transparent}
+.feed li {display:grid;grid-template-columns:36px 35px 1fr;gap:14px;padding:19px 24px;align-items:start;border-bottom:1px solid var(--line)}
+.feed .over {color:#adbed4;padding-top:6px}
+.feed p {margin-top:4px;color:#bac7da;overflow-wrap:anywhere}
+.feed strong {font-weight:600;font-size:15px}
+.pad {padding:22px}
+h2 {font-size:19px;letter-spacing:-.4px;font-weight:680;gap:9px;margin-bottom:14px}
+h2 svg {color:var(--mint);width:21px}
+aside section:last-child svg {color:#ffd078}
+.predict p,.empty,.ranks span,small {color:var(--muted)}
+.predict strong,.ranks strong {color:var(--foreground)}
+.predict small {display:block;text-align:center;margin-top:10px}
+.empty {padding:22px 12px;text-align:center}
+.choices {display:flex;gap:10px;margin:14px 0}
+.choices button,[role=tabpanel] button:not(.primary),input:not([data-slot]) {border:1px solid #364961;background:#18273b;border-radius:9px;padding:10px 14px}
+.choices button {flex:1;font-weight:650}
+.choices button:hover,.choices button[aria-pressed=true],[role=tabpanel] button:hover {border-color:var(--mint);color:var(--mint);background:#153b3b}
+.primary,.send-action {font-weight:670;border-radius:9px;padding:11px 16px;background:var(--mint);color:#06261e}
+.primary:hover {background:#89ffca}
+.predict [role=status] {color:var(--mint)}
+.ranks li {border-top:1px solid var(--line);padding:12px 0}
+.ranks b {margin-left:auto;white-space:nowrap;color:var(--mint)}
+[role=alert] {color:#ff9da9;overflow-wrap:anywhere;margin:8px 0}
+[role=tabpanel]:not([hidden]) {min-height:250px}
+[role=tabpanel]>div {padding:22px!important}
+[role=log] {margin-bottom:12px}
+[role=log] strong {color:var(--mint)}
+[role=dialog] input {height:44px}
+@media(max-width:900px){
+  .dashboard {grid-template-columns:minmax(0,1fr) 290px;gap:14px}
+  .pad {padding:16px}
+  .hero {padding:24px}
+  .recent {right:18px;bottom:18px}
+}
+@media(max-width:760px){
+  header .wrap {height:60px}
+  .brand {font-size:20px}
+  .brand img {width:26px}
+  .dashboard {display:flex;flex-direction:column;align-items:stretch}
+  .hero {padding:18px;margin:14px 0}
+  .stadium {width:100%;opacity:.72}
+  .hero:after {background:linear-gradient(90deg,#0d2138f5,#0d21387d 68%,transparent)}
+  .recent {position:relative;inset:auto;margin-top:18px;padding:10px 8px;justify-content:space-between;gap:3px}
+  .delivery {width:28px;height:28px;font-size:12px}
+  .eyebrow {font-size:10px}
+  .stats {font-size:13px}
+  .stream [role=tablist] {height:52px;padding:0 4px;gap:0}
+  .stream [role=tab] {font-size:13px;gap:4px}
+  .feed {max-height:340px}
+  .feed li {padding:14px 12px;grid-template-columns:28px 28px 1fr;gap:9px}
+  .feed strong {font-size:14px}
+  input {font-size:16px}
+}
+@media(max-width:380px){.stream [role=tab] svg {display:none}.recent .delivery{width:24px;height:24px}.brand{font-size:17px}}
